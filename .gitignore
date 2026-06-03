@@ -1,0 +1,14 @@
+.env
+.vscode/
+.cursor/
+# Ignore dependency directories
+node_modules/
+# Ignore IDE/editor directories
+.idea/
+# Ignore OS files
+.DS_Store
+# Ignore build outputs
+/dist
+/build
+/tmp
+/bin

@@ -1,0 +1,54 @@
+@baseUrl = http://localhost:8090
+
+### Register
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john.doe@example.com",
+  "password": "password"
+}
+
+### Login — run this before any todo request
+# @name login
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "john.doe@example.com",
+  "password": "password"
+}
+
+### Create todo
+POST {{baseUrl}}/todos
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+{
+  "title": "Buy groceries",
+  "description": "Buy groceries from the store"
+}
+
+### List todos
+GET {{baseUrl}}/todos
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Get todo by id
+GET {{baseUrl}}/todos/1
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Update todo
+PUT {{baseUrl}}/todos/1
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+{
+  "title": "Buy groceries",
+  "description": "Buy groceries from the store",
+  "completed": false
+}
+
+### Delete todo
+DELETE {{baseUrl}}/todos/1
+Authorization: Bearer {{login.response.body.$.token}}
